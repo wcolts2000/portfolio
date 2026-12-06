@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Header from './components/Header.tsx';
 import Hero from './components/Hero.tsx';
 import About from './components/About.tsx';
@@ -9,6 +10,17 @@ import Contact from './components/Contact.tsx';
 import Footer from './components/Footer.tsx';
 
 export default function App() {
+  // The browser tries to scroll to the URL hash (for example /#contact) before React renders
+  // the sections, so it finds no target. Scroll to the target once the sections exist.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main">
