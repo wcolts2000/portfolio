@@ -1,4 +1,11 @@
-# Redirect default Netlify subdomain to primary domain
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app fallback
 [[redirects]]
   from = "/*"
   to = "/index.html"

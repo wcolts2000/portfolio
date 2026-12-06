@@ -1,68 +1,32 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Sean Pheneger: Portfolio
 
-## Available Scripts
+This repository holds the source for my personal portfolio site. The site uses React 19, TypeScript, and Vite. Netlify hosts the site and handles the contact form.
 
-In the project directory, you can run:
+## Requirements
 
-### `npm start`
+- Node.js 22 or later
+- pnpm 9 (the `packageManager` field in `package.json` sets the version)
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Commands
 
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+| Command        | Result                                                  |
+| -------------- | ------------------------------------------------------- |
+| `pnpm install` | Installs the dependencies.                              |
+| `pnpm dev`     | Starts the development server at http://localhost:5173. |
+| `pnpm build`   | Type-checks the code and writes the site to `dist/`.    |
+| `pnpm preview` | Serves the `dist/` build locally.                       |
+| `pnpm lint`    | Runs oxlint on the source.                              |
 
-### `npm test`
+## Edit the content
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+All site text is in `src/content.ts`. The components in `src/components/` only read from that file. To change a job, a project, or a skill, edit `src/content.ts`.
 
-### `npm run build`
+## Contact form
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The contact form uses Netlify Forms. Netlify finds the form fields at deploy time from the hidden form in `index.html`. If you add or rename a field in `src/components/Contact.tsx`, make the same change in `index.html`.
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+The form only works on a Netlify deploy. In local development, a submit shows the error message.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Deploy
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Netlify reads `netlify.toml`. It runs `pnpm build` and publishes the `dist/` folder.
