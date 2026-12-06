@@ -253,11 +253,11 @@ export const earlyProjects: EarlyProject[] = [
     // The live site no longer responds, so it has no live link.
   },
   {
-    name: 'Gatsby Notes Blog',
-    body: 'A static blog for notes, reference lists, and project links.',
-    tech: ['GatsbyJS', 'Contentful CMS', 'styled-components'],
+    name: 'Notes and Resources Site',
+    body: 'My developer notes, learning resources, and early projects. I first built it with Gatsby in 2019, and rebuilt it with Astro in 2026.',
+    tech: ['Astro', 'TypeScript', 'Markdown', 'Netlify'],
     image: blogImg,
-    imageAlt: 'Home page of the Gatsby notes blog',
+    imageAlt: 'Home page of the notes and resources site, with a Reno skyline header',
     code: 'https://github.com/wcolts2000/the_pretty_good_gatsy_blog',
     live: 'https://seanpheneger.com/',
   },
